@@ -1,22 +1,62 @@
-# Customer Segmentation Using K-Means Clustering
+# Customer Segmentation & Customer Retention Strategy using RFM and K-Means
 
-## Project Overview
-This project applies **K-Means Clustering** to segment customers based on their purchasing behavior. The objective is to identify distinct customer groups that can help businesses improve marketing strategies, customer engagement, and decision-making.
+## Executive Summary
 
-The project includes data preprocessing, exploratory data analysis (EDA), feature scaling, optimal cluster selection using the Elbow Method, K-Means clustering, and visualization of customer segments.
+Businesses often invest significant marketing budgets without understanding which customers generate the most value or which customers are at risk of leaving. This project uses transactional purchase data to segment customers based on their buying behavior using **RFM (Recency, Frequency, Monetary) Analysis** and **K-Means Clustering**.
 
----
-
-## Objectives
-- Perform data cleaning and preprocessing.
-- Conduct Exploratory Data Analysis (EDA).
-- Determine the optimal number of clusters using the Elbow Method.
-- Segment customers using the K-Means algorithm.
-- Visualize customer groups for business insights.
+The objective is to identify meaningful customer groups, understand purchasing patterns, and provide actionable business recommendations that improve customer retention, marketing effectiveness, and long-term customer value.
 
 ---
 
-## Technologies Used
+# Business Problem
+
+Many organizations apply the same marketing strategy to every customer, resulting in:
+
+- Inefficient marketing spend
+- Low customer retention
+- Missed cross-selling opportunities
+- Lack of personalized engagement
+
+Without customer segmentation, businesses cannot effectively prioritize their most valuable customers or identify customers showing early signs of churn.
+
+---
+
+# Business Objectives
+
+- Identify high-value customers.
+- Detect customers showing churn behavior.
+- Understand customer purchasing patterns.
+- Support personalized marketing campaigns.
+- Improve customer retention using data-driven insights.
+
+---
+
+# Dataset
+
+**Dataset:** Online Retail Transaction Dataset
+
+The dataset contains historical retail transactions including customer purchasing information.
+
+### Features
+
+- Invoice Number
+- Customer ID
+- Invoice Date
+- Quantity
+- Unit Price
+- Country
+
+### Derived Features
+
+- Total Revenue
+- Recency
+- Frequency
+- Monetary Value
+
+---
+
+# Tools & Technologies
+
 - Python
 - Pandas
 - NumPy
@@ -27,111 +67,188 @@ The project includes data preprocessing, exploratory data analysis (EDA), featur
 
 ---
 
-## Project Structure
+# Project Workflow
+
+```
+Raw Transaction Data
+        │
+        ▼
+Data Cleaning
+        │
+        ▼
+Exploratory Data Analysis
+        │
+        ▼
+Feature Engineering
+        │
+        ▼
+RFM Analysis
+        │
+        ▼
+Data Scaling
+        │
+        ▼
+K-Means Clustering
+        │
+        ▼
+Cluster Evaluation
+        │
+        ▼
+Business Insights
+        │
+        ▼
+Business Recommendations
+```
+
+---
+
+# Methodology
+
+## 1. Data Cleaning
+
+- Removed cancelled transactions
+- Removed missing Customer IDs
+- Removed invalid quantities and prices
+- Converted invoice dates into datetime format
+- Created Total Revenue feature
+
+---
+
+## 2. Exploratory Data Analysis
+
+Performed exploratory analysis to understand:
+
+- Revenue distribution
+- Purchase frequency
+- Customer purchasing behavior
+- Country-wise sales
+- Customer activity patterns
+
+---
+
+## 3. Feature Engineering
+
+Generated RFM metrics for every customer.
+
+### Recency
+
+Days since the customer's last purchase.
+
+### Frequency
+
+Total number of purchases made.
+
+### Monetary
+
+Total amount spent by the customer.
+
+---
+
+## 4. Customer Segmentation
+
+Applied K-Means Clustering on standardized RFM features.
+
+Cluster quality was evaluated using:
+
+- Elbow Method
+- Silhouette Score
+
+Each cluster represents customers with similar purchasing behavior.
+
+---
+
+# Key Business Insights
+
+- A small group of customers contributes a significant share of overall revenue.
+- Loyal customers generate the highest long-term business value.
+- Several customers show declining purchasing activity, indicating potential churn risk.
+- Customer purchasing behavior varies significantly across different segments.
+- Customer segmentation enables more targeted and cost-effective marketing strategies.
+
+---
+
+# Customer Personas & Recommended Actions
+
+| Customer Segment | Characteristics | Recommended Action |
+|------------------|-----------------|--------------------|
+| Champions | Recent, frequent, high spending | VIP rewards and exclusive offers |
+| Loyal Customers | Regular repeat purchases | Cross-selling and loyalty campaigns |
+| Potential Loyalists | Moderate activity with growth potential | Personalized recommendations |
+| At-Risk Customers | Reduced purchase frequency | Retention campaigns and special offers |
+| Lost Customers | Long inactivity | Low-cost re-engagement campaigns |
+
+---
+
+# Business Recommendations
+
+- Prioritize retention of high-value customers through loyalty programs.
+- Launch personalized campaigns for customers showing early churn signals.
+- Reduce blanket promotional campaigns by targeting high-value customer segments.
+- Refresh customer segmentation periodically to monitor customer movement between segments.
+- Allocate marketing budgets based on customer value rather than treating every customer equally.
+
+---
+
+# Expected Business Impact
+
+The proposed customer segmentation strategy can help organizations:
+
+- Improve customer retention.
+- Increase marketing campaign effectiveness.
+- Optimize promotional spending.
+- Enhance customer lifetime value.
+- Support data-driven decision making.
+
+---
+
+# Project Structure
 
 ```
 Customer-Segmentation-Using-KMeans/
-│
-├── Customer_Segmentation.ipynb
-├── kmeans_clustering.py
-├── sample_dataset.csv
-├── README.md
-└── images/
+
+│── Customer_segmentation.ipynb
+│── Online_retail.xlsx
+│── images/
+│── README.md
+│── requirements.txt
 ```
 
 ---
 
-## Dataset
+# How to Run
 
-A sample dataset is included in this repository for demonstration purposes.
+1. Clone this repository.
 
-**Note:** The complete dataset is not included due to GitHub file size limitations.
+```
+git clone https://github.com/lavan2411/Customer-Segmentation-Using-KMeans.git
+```
 
----
+2. Install required libraries.
 
-## Workflow
+```
+pip install -r requirements.txt
+```
 
-1. Load Dataset
-2. Data Cleaning
-3. Exploratory Data Analysis (EDA)
-4. Feature Selection
-5. Data Scaling
-6. Elbow Method
-7. K-Means Clustering
-8. Cluster Visualization
-9. Business Insights
+3. Open the notebook.
 
----
+```
+jupyter notebook
+```
 
-## Results
-
-The K-Means algorithm successfully grouped customers into different segments based on their purchasing behavior.
-
-Example business applications include:
-
-- Identifying high-value customers
-- Personalized marketing campaigns
-- Customer retention strategies
-- Product recommendation planning
-- Revenue optimization
+4. Run all cells.
 
 ---
 
-## Key Visualizations
+# Future Improvements
 
-- Data Distribution
-- Correlation Analysis
-- Elbow Method
-- Customer Segments
-- Cluster Comparison
-
----
-
-## Repository Contents
-
-| File | Description |
-|------|-------------|
-| Customer_Segmentation.ipynb | Complete project with outputs |
-| kmeans_clustering.py | Python implementation |
-| sample_dataset.csv | Sample dataset |
-| README.md | Project documentation |
+- Customer Lifetime Value Prediction
+- Customer Churn Prediction
+- Automated Monthly Customer Segmentation
+- Recommendation System
+- Interactive Power BI Dashboard
 
 ---
 
-## Skills Demonstrated
+# Conclusion
 
-- Data Cleaning
-- Data Analysis
-- Exploratory Data Analysis
-- Feature Engineering
-- Machine Learning
-- Unsupervised Learning
-- K-Means Clustering
-- Data Visualization
-- Business Insight Generation
-
----
-
-## Future Improvements
-
-- Deploy using Streamlit
-- Hyperparameter Optimization
-- Automated Cluster Evaluation
-- Interactive Dashboard
-- Model Comparison with DBSCAN and Hierarchical Clustering
-
----
-
-## Author
-
-**Lavankumar Chiluka**
-
-Aspiring Data Analyst | Python | SQL | Power BI | Excel | Machine Learning
-
-LinkedIn: https://www.linkedin.com/in/lavankumar-chiluka
-
-GitHub: https://github.com/lavan2411
-
----
-
-⭐ If you found this project useful, consider giving it a Star.
+This project demonstrates how combining **RFM Analysis** with **K-Means Clustering** can transform raw transactional data into meaningful customer segments that support marketing, customer retention, and strategic business decisions. By translating analytical findings into actionable recommendations, the project illustrates how machine learning can create measurable business value beyond customer classification alone.
